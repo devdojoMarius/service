@@ -1,0 +1,19 @@
+package devdojo.logic.database.language;
+
+import devdojo.logic.database.ExternalEntityRepository;
+import jakarta.validation.constraints.NotNull;
+import java.util.List;
+
+/**
+ * A repository for accessing {@link LanguageEntity} data.
+ * <p>
+ * Provides methods to find a language entry or check if one exists.
+ */
+public interface LanguageRepository extends ExternalEntityRepository<LanguageEntity> {
+
+  boolean existsByLanguageName(@NotNull final String languageName);
+
+  @NotNull
+  List<LanguageEntity> findAllByActiveTrue();
+
+}
